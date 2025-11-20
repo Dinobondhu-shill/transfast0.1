@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Mini Translator",
+  "version": "1.0.0",
+  "description": "A simple language translator So far.",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "../dist/background.js"
+  },
+  "permissions": ["storage", "tabs", "activeTab"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["../dist/content.js"]
+    }
+  ]
+}
